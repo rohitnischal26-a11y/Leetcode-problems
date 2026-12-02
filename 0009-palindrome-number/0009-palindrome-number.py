@@ -8,9 +8,9 @@ class Solution(object):
         h=x
         while h>0:
             digit=h%10
-            total=digit+total*10
+            total=total*10+digit
             h//=10
-        if total==x:
+        if x==total:
             return True
         else:
             return False        
