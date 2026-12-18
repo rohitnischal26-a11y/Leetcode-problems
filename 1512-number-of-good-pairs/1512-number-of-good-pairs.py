@@ -4,10 +4,15 @@ class Solution(object):
         :type nums: List[int]
         :rtype: int
         """
+        hero={}
         count=0
-        for i in range(len(nums)):
-            for j in range(i+1,len(nums)):
-                if nums[i]==nums[j] and i<j:
-                    count+=1
-        return count            
+        for i in nums:
+            if i not in hero:
+                hero[i]=1
+            else:
+                count+=hero[i]
+                hero[i]+=1
+        return count          
+            
+
         
