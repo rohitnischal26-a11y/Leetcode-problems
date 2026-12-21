@@ -12,13 +12,12 @@ class Solution(object):
             else:
                 hero[i]+=1
         for i in t:
-            if i not in hero:
-                return False
-            else:
+            if i in hero:
                 hero[i]-=1
+            else:
+                return False
         for i in hero:
             if hero[i]!=0:
                 return False
-        return True                            
-
+        return True                                        
         
