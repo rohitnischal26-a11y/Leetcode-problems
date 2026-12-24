@@ -4,7 +4,12 @@ class Solution(object):
         :type n: int
         :rtype: int
         """
-        return int(n**0.5)
+        open=0
+        i=1
+        while i*i<=n:
+            open+=1
+            i+=1
+        return open
          
 
                 
