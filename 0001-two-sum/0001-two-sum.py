@@ -5,14 +5,18 @@ class Solution(object):
         :type target: int
         :rtype: List[int]
         """
-        hero=[]
+        hero={}
         for i in range(len(nums)):
-            for j in range(i+1,len(nums)):
-                if nums[i]+nums[j]==target:
-                    hero.append(i)
-                    hero.append(j)
-        return hero            
-                    
-
+            if nums[i] not in hero:
+                hero[nums[i]]=i
+        zero=[]
+        
+        for i in range(len(nums)):
+            if target-nums[i] in hero:
+                j=hero[target-nums[i]]
+                if i!=j:
+                    zero.append(i)
+                    zero.append(j)
+                    return zero                
 
         
