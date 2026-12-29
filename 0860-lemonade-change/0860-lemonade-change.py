@@ -4,7 +4,7 @@ class Solution(object):
         :type bills: List[int]
         :rtype: bool
         """
-        hero={5:0,10:0}
+        hero={5:0,10:0,20:0}
         for i in bills:
             if i==5:
                 hero[5]+=1
@@ -18,9 +18,11 @@ class Solution(object):
                 if hero[5]>=1 and hero[10]>=1:
                     hero[5]-=1
                     hero[10]-=1
+                    hero[20]+=1
                 elif hero[5]>=3:
-                    
-                    hero[5]-=3    
+
+                    hero[5]-=3  
+                    hero[20]+=1  
                 else:
                     return False
         return True                              
