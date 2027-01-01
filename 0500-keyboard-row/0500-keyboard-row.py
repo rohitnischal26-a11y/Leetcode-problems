@@ -14,8 +14,11 @@ class Solution(object):
                     if j not in row:
                         flag=False
                         break
+
                 if flag==True:
-                    zero.append(i)   
+                    zero.append(i)        
+                        
+                
             
         return zero                          
 
