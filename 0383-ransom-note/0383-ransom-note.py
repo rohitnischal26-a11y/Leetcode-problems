@@ -1,0 +1,20 @@
+class Solution(object):
+    def canConstruct(self, ransomNote, magazine):
+        """
+        :type ransomNote: str
+        :type magazine: str
+        :rtype: bool
+        """
+        hero={}
+        for i in magazine:
+            if i not in hero:
+                hero[i]=1
+            else:
+                hero[i]+=1
+        for i in ransomNote:
+            if i in hero and hero[i]>0:
+                hero[i]-=1
+            else:
+                return False
+        return True                        
+        
